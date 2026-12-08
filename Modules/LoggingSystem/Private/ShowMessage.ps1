@@ -37,7 +37,7 @@ function Show-Message {
         $Title,
         [System.Windows.MessageBoxButton]::OK,
         $Icon
-    )
+    ) | Out-Null
 
     $owner.Close()
 }

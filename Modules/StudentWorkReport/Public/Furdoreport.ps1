@@ -33,7 +33,7 @@ function open-StudentWorkReportFurdo {
     $igeny = [ordered]@{}
 
     $patternfu = '^F.*(' + [regex]::escape($honap) + '|' + (Get-Culture).DateTimeFormat.GetMonthName($yesterday.Month) +').*.*ürdő.*\.xlsx$'
-    $patternfp =  '^F.*(' + [regex]::escape($honap) + '|' + (Get-Culture).DateTimeFormat.GetMonthName($yesterday.Month) +').*Fürdő.*(azd|ront).*xlsx$'
+    $patternfp =  '^F.*(' + [regex]::escape($honap) + '|' + (Get-Culture).DateTimeFormat.GetMonthName($yesterday.Month) +')(?:.*Fürdő)?.*(gazd|front).*xlsx$'
     $Empty = @{ definition = ""; hours = "" }
     $default = [ordered] @{"Úszómester" = @($empty;$empty)
     "Csúszda" = @($empty)
